@@ -1,29 +1,50 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Kubernetes Task Manager</title>
     <link rel="stylesheet" href="/style.css">
 </head>
 <body>
+    <main class="app-shell">
+        <header class="app-header">
+            <div class="brand-mark" aria-hidden="true">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <div>
+                <p class="eyebrow">Workspace</p>
+                <h1>Task Manager</h1>
+            </div>
+        </header>
 
-    <h1>Kubernetes Task Manager</h1>
+        <section class="task-composer" aria-labelledby="create-task-heading">
+            <h2 id="create-task-heading">Create a task</h2>
+            <form id="task-form">
+                <label for="title">Task title</label>
+                <input id="title" name="title" placeholder="What needs to get done?" maxlength="100" required>
 
-    <div class="container">
+                <label for="description">Description <span>Optional</span></label>
+                <input id="description" name="description" placeholder="Add a few helpful details" maxlength="500">
 
-        <input id="title" placeholder="Enter task title">
+                <button class="add-button" type="submit">
+                    <span aria-hidden="true">+</span>
+                    Add task
+                </button>
+            </form>
+        </section>
 
-        <input id="description"
-               placeholder="Enter description">
-
-        <button onclick="addTask()">Add Task</button>
-
-        <h2>My Tasks</h2>
-
-        <div id="tasks"></div>
-
-    </div>
+        <section class="task-list" aria-labelledby="task-list-heading">
+            <div class="section-heading">
+                <h2 id="task-list-heading">My tasks</h2>
+                <span id="task-count" class="task-count" aria-live="polite"></span>
+            </div>
+            <div id="tasks" class="tasks" aria-live="polite"></div>
+        </section>
+    </main>
 
     <script src="/app.js"></script>
-
 </body>
 </html>
