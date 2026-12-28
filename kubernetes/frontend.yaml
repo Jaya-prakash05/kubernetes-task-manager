@@ -31,8 +31,7 @@ spec:
     spec:
       containers:
         - name: frontend
-          image: jayaprakash5/frontend:latest
-          imagePullPolicy: Always
+          image: jayaprakash5/frontend:v1.0
 
           ports:
             - containerPort: 80

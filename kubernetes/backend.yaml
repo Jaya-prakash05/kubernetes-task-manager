@@ -31,8 +31,7 @@ spec:
     spec:
       containers:
         - name: backend
-          image: jayaprakash5/backend:latest
-          imagePullPolicy: Always
+          image: jayaprakash5/backend:v1.0
 
           ports:
             - containerPort: 5000
