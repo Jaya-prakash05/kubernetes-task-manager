@@ -88,30 +88,41 @@ async function loadTasks() {
 async function addTask() {
     const titleInput = document.getElementById("title");
     const descriptionInput = document.getElementById("description");
+    const feedback = document.getElementById("task-feedback");
+    const submitButton = document.querySelector("#task-form button[type='submit']");
     const title = titleInput.value.trim();
     const description = descriptionInput.value.trim();
 
+    feedback.textContent = "";
     if (!title) {
         titleInput.focus();
         return;
     }
 
-    const response = await fetch(API, {
-        method: "POST",
-        headers: {"Content-Type": "application/json"},
-        body: JSON.stringify({title, description})
-    });
+    submitButton.disabled = true;
 
-    if (!response.ok) {
-        alert("Unable to create task");
-        return;
+    try {
+        const response = await fetch(API, {
+            method: "POST",
+            headers: {"Content-Type": "application/json"},
+            body: JSON.stringify({title, description})
+        });
+
+        if (!response.ok) {
+            const result = await response.json();
+            feedback.textContent = result.error || "The server could not create this task.";
+            return;
+        }
+
+        titleInput.value = "";
+        descriptionInput.value = "";
+        await loadTasks();
+        titleInput.focus();
+    } catch (error) {
+        feedback.textContent = "Could not reach the task service. Please try again.";
+    } finally {
+        submitButton.disabled = false;
     }
-
-    titleInput.value = "";
-    descriptionInput.value = "";
-    titleInput.focus();
-
-    loadTasks();
 }
 
 async function updateTask(id, currentStatus) {

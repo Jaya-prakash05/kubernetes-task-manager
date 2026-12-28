@@ -183,6 +183,17 @@ input:focus {
     transform: translateY(0);
 }
 
+.form-feedback {
+    grid-column: 1 / -1;
+    margin: -5px 0 0;
+    color: #b43e55;
+    font-size: 0.82rem;
+}
+
+.form-feedback:empty {
+    display: none;
+}
+
 .task-list {
     padding: 22px 24px 24px;
 }
